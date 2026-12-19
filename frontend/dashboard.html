@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeopleHub | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a href="dashboard.html" class="logo">
+                People<span>Hub</span>
+            </a>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="employees.html">Employees</a>
+                <a href="add-employee.html">Add Employee</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutBtn" class="logout-button">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong id="adminName">Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div>
+                    <p>WELCOME BACK</p>
+                    <h2>Hello, <span id="welcomeName">Admin</span>!</h2>
+                    <p>Manage your workforce from one organized place.</p>
+                </div>
+                <div class="welcome-icon">👥</div>
+            </section>
+
+            <section class="dashboard-stats">
+
+                <article class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <p>Total Employees</p>
+                    <h2 id="totalEmployees">--</h2>
+                    <small>Registered employee records</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <p>Employee Management</p>
+                    <h2>Manage</h2>
+                    <small>View and update employee records</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">🔐</div>
+                    <p>Account Status</p>
+                    <h2 class="status-text">Active</h2>
+                    <small>Administrator session</small>
+                </article>
+
+            </section>
+
+            <section class="dashboard-content">
+                <div class="content-heading">
+                    <div>
+                        <p class="eyebrow">QUICK ACCESS</p>
+                        <h2>Manage Your Team</h2>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="employees.html" class="action-card">
+                        <div class="action-icon">📋</div>
+                        <h3>View Employees</h3>
+                        <p>Search and manage employee records.</p>
+                        <span>View Directory →</span>
+                    </a>
+
+                    <a href="add-employee.html" class="action-card">
+                        <div class="action-icon">➕</div>
+                        <h3>Add Employee</h3>
+                        <p>Add a new employee to your organization.</p>
+                        <span>Add New →</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 PeopleHub. All rights reserved.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

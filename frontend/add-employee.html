@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeopleHub | Add Employee</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a href="dashboard.html" class="logo">
+                People<span>Hub</span>
+            </a>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="employees.html">Employees</a>
+                <a href="add-employee.html" class="active">Add Employee</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutBtn" class="logout-button">Logout</button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">EMPLOYEE MANAGEMENT</p>
+                    <h1>Add Employee</h1>
+                </div>
+            </header>
+
+            <section class="form-heading">
+                <h2>Employee Information</h2>
+                <p>Enter the details below to add a new employee.</p>
+            </section>
+
+            <section class="employee-form-section">
+
+                <form id="employeeForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="employee_code">Employee Code</label>
+                            <input
+                                type="text"
+                                id="employee_code"
+                                placeholder="Example: EMP001"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter employee name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input
+                                type="text"
+                                id="department"
+                                placeholder="Example: IT"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role">Role</label>
+                            <input
+                                type="text"
+                                id="role"
+                                placeholder="Example: Software Developer"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salary">Salary (₹)</label>
+                            <input
+                                type="number"
+                                id="salary"
+                                placeholder="Enter salary"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="join_date">Joining Date</label>
+                            <input
+                                type="date"
+                                id="join_date"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div id="formMessage" class="form-message"></div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-button">
+                            Add Employee
+                        </button>
+
+                        <a href="employees.html" class="cancel-button">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 PeopleHub. All rights reserved.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/employee-form.js"></script>
+</body>
+</html>

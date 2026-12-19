@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeopleHub | Employees</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a href="dashboard.html" class="logo">
+                People<span>Hub</span>
+            </a>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="employees.html" class="active">Employees</a>
+                <a href="add-employee.html">Add Employee</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutBtn" class="logout-button">Logout</button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">EMPLOYEE MANAGEMENT</p>
+                    <h1>Employees</h1>
+                </div>
+
+                <a href="add-employee.html" class="primary-button">
+                    + Add Employee
+                </a>
+            </header>
+
+            <section class="employee-summary">
+                <div>
+                    <h2>Employee Directory</h2>
+                    <p>View, search and manage your employee records.</p>
+                </div>
+                <div class="employee-count">
+                    <span id="employeeCount">0</span>
+                    <small>Total Employees</small>
+                </div>
+            </section>
+
+            <section class="employee-table-section">
+
+                <div class="employee-toolbar">
+                    <input
+                        type="search"
+                        id="searchEmployee"
+                        placeholder="Search by name, code or department..."
+                    >
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="employee-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Role</th>
+                                <th>Salary</th>
+                                <th>Join Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeTableBody">
+                            <tr>
+                                <td colspan="7" class="table-message">
+                                    Loading employees...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="tableMessage" class="table-message"></p>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 PeopleHub. All rights reserved.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/employees.js"></script>
+</body>
+</html>
