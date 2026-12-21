@@ -19,9 +19,50 @@ const schema = fs.readFileSync(schemaPath, 'utf8');
 db.exec(schema, (error) => {
     if (error) {
         console.error('Database table creation failed:', error.message);
-    } else {
-        console.log('Users and employees tables created successfully!');
+        return;
     }
+
+    db.all('PRAGMA table_info(users)', (error, columns) => {
+        if (error) {
+            console.error(error.message);
+            return;
+        }
+
+        const hasRole = columns.some(column => column.name === 'role');
+
+        const finishMigration = () => {
+            db.run(
+                "UPDATE users SET role = 'admin' WHERE email = ?",
+                ['admin@peoplehub.com'],
+                (error) => {
+                    if (error) {
+                        console.error('Admin role update failed:', error.message);
+                    } else {
+                        console.log('User roles configured successfully!');
+                    }
+                }
+            );
+        };
+
+        if (!hasRole) {
+            db.run(
+                `ALTER TABLE users ADD COLUMN role TEXT NOT NULL
+                 DEFAULT 'candidate'
+                 CHECK (role IN ('admin', 'candidate'))`,
+                (error) => {
+                    if (error) {
+                        console.error('Role migration failed:', error.message);
+                        return;
+                    }
+
+                    console.log('Role column added successfully!');
+                    finishMigration();
+                }
+            );
+        } else {
+            finishMigration();
+        }
+    });
 });
 
 module.exports = db;

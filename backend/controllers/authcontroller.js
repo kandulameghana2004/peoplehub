@@ -2,7 +2,7 @@
 const bcrypt = require('bcrypt');
 const db = require('../config/database');
 
-// REGISTER
+// REGISTER — all new users are candidates
 exports.register = async (req, res) => {
     const { username, email, password } = req.body;
 
@@ -48,7 +48,9 @@ exports.register = async (req, res) => {
                     const hashedPassword = await bcrypt.hash(password, 10);
 
                     db.run(
-                        'INSERT INTO users (username, email, password) VALUES (?, ?, ?)',
+                        `INSERT INTO users
+                        (username, email, password, role)
+                        VALUES (?, ?, ?, 'candidate')`,
                         [cleanUsername, cleanEmail, hashedPassword],
                         function (insertError) {
                             if (insertError) {
@@ -58,11 +60,12 @@ exports.register = async (req, res) => {
                             }
 
                             res.status(201).json({
-                                message: 'Registration successful!',
+                                message: 'Candidate registration successful!',
                                 user: {
                                     id: this.lastID,
                                     username: cleanUsername,
-                                    email: cleanEmail
+                                    email: cleanEmail,
+                                    role: 'candidate'
                                 }
                             });
                         }
@@ -81,7 +84,7 @@ exports.register = async (req, res) => {
     }
 };
 
-// LOGIN
+// LOGIN — verify user role
 exports.login = (req, res) => {
     const { email, password } = req.body;
 
@@ -122,13 +125,15 @@ exports.login = (req, res) => {
                 }
 
                 req.session.userId = user.id;
+                req.session.role = user.role;
 
                 res.json({
                     message: 'Login successful!',
                     user: {
                         id: user.id,
                         username: user.username,
-                        email: user.email
+                        email: user.email,
+                        role: user.role
                     }
                 });
             } catch (compareError) {
@@ -149,7 +154,7 @@ exports.getCurrentUser = (req, res) => {
     }
 
     db.get(
-        'SELECT id, username, email FROM users WHERE id = ?',
+        'SELECT id, username, email, role FROM users WHERE id = ?',
         [req.session.userId],
         (error, user) => {
             if (error || !user) {

@@ -84,7 +84,14 @@ if (loginForm) {
             }
 
             alert('Login successful!');
-            window.location.href = 'dashboard.html';
+
+if (data.user.role === 'admin') {
+    window.location.href = 'dashboard.html';
+} else if (data.user.role === 'candidate') {
+    window.location.href = 'candidate-dashboard.html';
+} else {
+    alert('Invalid user role.');
+}
 
         } catch (error) {
             alert('Unable to connect to the server.');

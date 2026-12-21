@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PeopleHub | Candidate Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="candidate-header">
+        <div class="candidate-logo">
+            <h2>PeopleHub</h2>
+        </div>
+
+        <div class="candidate-header-right">
+            <span id="headerUsername">Candidate</span>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="candidate-main">
+
+        <section class="candidate-welcome">
+            <h1>Welcome, <span id="candidateName">Candidate</span>!</h1>
+            <p>Welcome to your PeopleHub candidate portal.</p>
+        </section>
+
+        <section class="candidate-profile-card">
+            <div class="candidate-profile-heading">
+                <div class="candidate-avatar" id="candidateAvatar">C</div>
+
+                <div>
+                    <h2 id="profileName">Candidate Name</h2>
+                    <p>Candidate Account</p>
+                </div>
+            </div>
+
+            <div class="candidate-profile-details">
+                <div>
+                    <span>Username</span>
+                    <strong id="username">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Email Address</span>
+                    <strong id="email">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Account Type</span>
+                    <strong>Candidate</strong>
+                </div>
+
+                <div>
+                    <span>Account Status</span>
+                    <strong class="candidate-status">Active</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="candidate-info-card">
+            <h2>Candidate Portal</h2>
+            <p>
+                Your candidate account is active. You can access your
+                personal account information here.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="candidate-footer">
+        <p>&copy; 2026 PeopleHub. All rights reserved.</p>
+    </footer>
+
+    <script src="js/candidate-dashboard.js"></script>
+
+</body>
+</html>

@@ -4,6 +4,8 @@ CREATE TABLE IF NOT EXISTS users (
     username TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE,
     password TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'candidate'
+        CHECK (role IN ('admin', 'candidate')),
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
